@@ -1,0 +1,6 @@
+target/
+*.log
+vendor/
+.cargo/config.toml
+docs/
+CLAUDE.md

@@ -1,0 +1,21 @@
+# Built-in agent detection profiles, embedded into the muster-server binary
+# via `include_str!`. Users can override/extend these at
+# `~/.config/muster/agents.toml` using the same shape (profiles by name plus
+# an optional fallback table). Patterns are Rust `regex` syntax, matched
+# against the ANSI-stripped tail of a pane's recent output (case
+# sensitivity controlled per-pattern via `(?i)`).
+
+[profiles.claude]
+process_names = ["claude"]
+working = ['(?i)esc to interrupt', '[⠁⠂⠄⡀⢀⠠⠐⠈]']
+blocked = ['❯\s*1\.\s*Yes', '(?i)do you want', '(?i)waiting for (your )?input']
+done = []
+
+[profiles.codex]
+process_names = ["codex"]
+working = ['(?i)working', '[⠁⠂⠄⡀⢀⠠⠐⠈]']
+blocked = ['(?i)approve', '(?i)y/n']
+done = []
+
+[fallback]
+quiet_working_to_done_ms = 15000

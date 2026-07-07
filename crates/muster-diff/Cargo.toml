@@ -1,0 +1,16 @@
+[package]
+name = "muster-diff"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+git2 = "0.21.0"
+notify = "8.2.0"
+ratatui = "0.30.2"
+syntect = "5.3.0"
+thiserror = "2.0.18"
+unicode-width = "0.2.2"
+
+[dev-dependencies]
+tempfile = "3.23.0"
